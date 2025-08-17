@@ -1,0 +1,13 @@
+{
+  "destinos": [
+    { "id": "CBA", "nombre": "Córdoba",           "pais": "Argentina", "precioBaseUSD": 100 },
+    { "id": "MDZ", "nombre": "Mendoza",           "pais": "Argentina", "precioBaseUSD": 120 },
+    { "id": "JUJ", "nombre": "Jujuy",             "pais": "Argentina", "precioBaseUSD": 130 },
+    { "id": "SAL", "nombre": "Salta",             "pais": "Argentina", "precioBaseUSD": 130 },
+    { "id": "CAT", "nombre": "Cataratas",         "pais": "Argentina", "precioBaseUSD": 150 },
+    { "id": "RIO", "nombre": "Río de Janeiro",    "pais": "Brasil",    "precioBaseUSD": 250 },
+    { "id": "SCL", "nombre": "Santiago de Chile", "pais": "Chile",     "precioBaseUSD": 200 }
+  ]
+}
+
+

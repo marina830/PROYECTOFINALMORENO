@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COTAMAR - Cotizador de Viajes</title>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- SweetAlert2 (librería externa para reemplazar alert/prompt/confirm) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+
+  <!-- Flatpickr (selector de fecha dd/mm/aaaa) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <img src="img/logo-cotamar.png" alt="Logo COTAMAR" class="logo" />
+    <h1>TODO ES POSIBLE...<br><span>TU VIAJE TAMBIÉN PUEDE SERLO</span></h1>
+
+    <button class="telefono" type="button">Venta Telefónica: +54 351 123-4567</button>
+
+    <nav class="menu" aria-label="Menú">
+      <button class="menu-btn" id="btnMenu" aria-expanded="false" aria-controls="menuContent">≡</button>
+      <div class="menu-content" id="menuContent">
+        <a href="#" id="linkQuienes">¿Quiénes somos?</a>
+        <a href="#" id="linkReintegro">Solicitar reintegro</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cotizador">
+      <!-- INFO EMPRESA (JS alterna su visibilidad) -->
+      <div id="infoEmpresa" class="info-empresa" style="display:none;"></div>
+
+      <!-- FORMULARIO DE REINTEGRO (JS alterna su visibilidad) -->
+      <div id="formReintegro" class="form-reintegro" style="display:none;">
+        <h2>Solicitar reintegro</h2>
+        <form id="reintegroForm" autocomplete="off">
+          <input type="text" id="voucher" placeholder="Voucher Id" required />
+          <input type="text" id="documento" placeholder="Documento/Pasaporte" required />
+          <button type="submit">Validar</button>
+        </form>
+      </div>
+
+      <!-- FORMULARIO COTIZADOR -->
+      <form id="formCotizacion" autocomplete="off">
+        <div class="campo">
+          <label for="pais">País de residencia</label>
+          <select id="pais" name="pais" required>
+            <!-- Se completa por JS -->
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="destino">Destino</label>
+          <select id="destino" name="destino" required>
+            <!-- Se completa por JS -->
+          </select>
+        </div>
+
+        <div class="campo fecha">
+          <label for="salida">Fecha de salida</label>
+          <input type="text" id="salida" name="salida" placeholder="dd/mm/aaaa" required />
+        </div>
+
+        <div class="campo fecha">
+          <label for="regreso">Fecha de regreso</label>
+          <input type="text" id="regreso" name="regreso" placeholder="dd/mm/aaaa" required />
+        </div>
+
+        <div class="campo">
+          <label for="adultos">Adultos</label>
+          <input type="number" id="adultos" min="1" value="1" required>
+        </div>
+
+        <div class="campo">
+          <label for="menores">Menores</label>
+          <input type="number" id="menores" min="0" value="0" required>
+        </div>
+
+        <div class="boton-container">
+          <button type="submit" id="btnCotizar">Cotizar</button>
+        </div>
+      </form>
+
+      <!-- RESULTADO -->
+      <div class="resultado" id="resultadoCotizacion" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- JS de la app -->
+   <script>
+  const btnMenu = document.getElementById("btnMenu");
+  const menuContent = document.getElementById("menuContent");
+
+  btnMenu.addEventListener("click", () => {
+    const expanded = btnMenu.getAttribute("aria-expanded") === "true";
+    btnMenu.setAttribute("aria-expanded", !expanded);
+    menuContent.style.display = expanded ? "none" : "block";
+  });
+</script>
+  <script src="js/cotizador.js" defer></script>
+</body>
+</html>

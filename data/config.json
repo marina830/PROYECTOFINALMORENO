@@ -1,0 +1,7 @@
+{
+  "minDias": 5,
+  "maxDias": 30,
+  "impuestos": { "iva": 0.21, "tasas": 0.05 },
+  "monedas":   { "USD_ARS": 1000 },
+  "descuentos": { "menor": 0.5 }
+}
