@@ -213,6 +213,10 @@ function toggleMenu() {
   UI.btnMenu.setAttribute("aria-expanded", String(!expanded));
   UI.menu.setAttribute("aria-expanded", String(!expanded));
 }
+function cerrarMenu() {
+  UI.btnMenu.setAttribute("aria-expanded", "false");
+  UI.menu.setAttribute("aria-expanded", "false");
+}
 function mostrarInfo() {
   UI.infoEmpresa.innerHTML = `
      <strong>COTAMAR</strong> es una consultora de viajes pensada y diseñada por un matrimonio argentino apasionado por recorrer el mundo. 
@@ -234,14 +238,11 @@ document.addEventListener("DOMContentLoaded", cargarDatos);
 
 UI.btnMenu?.addEventListener("click", toggleMenu);
 document.addEventListener("click", (e) => {
-  if (!UI.menu.contains(e.target)) {
-    UI.btnMenu.setAttribute("aria-expanded", "false");
-    UI.menu.setAttribute("aria-expanded", "false");
-  }
+  if (!UI.menu.contains(e.target)) cerrarMenu();
 });
 
-UI.linkQuienes.addEventListener("click", (e) => { e.preventDefault(); mostrarInfo(); });
-UI.linkReintegro.addEventListener("click", (e) => { e.preventDefault(); mostrarReintegro(); });
+UI.linkQuienes.addEventListener("click", (e) => { e.preventDefault(); mostrarInfo(); cerrarMenu(); });
+UI.linkReintegro.addEventListener("click", (e) => { e.preventDefault(); mostrarReintegro(); cerrarMenu(); });
 
 UI.reintegroForm.addEventListener("submit", (e) => {
   e.preventDefault();

@@ -95,16 +95,6 @@
   </main>
 
   <!-- JS de la app -->
-   <script>
-  const btnMenu = document.getElementById("btnMenu");
-  const menuContent = document.getElementById("menuContent");
-
-  btnMenu.addEventListener("click", () => {
-    const expanded = btnMenu.getAttribute("aria-expanded") === "true";
-    btnMenu.setAttribute("aria-expanded", !expanded);
-    menuContent.style.display = expanded ? "none" : "block";
-  });
-</script>
   <script src="js/cotizador.js" defer></script>
 </body>
 </html>
